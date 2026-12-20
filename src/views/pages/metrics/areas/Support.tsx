@@ -5,8 +5,8 @@ import * as M from "../model";
 import { Lollipop, TickGauge } from "../viz";
 import { sum, type AreaProps } from "./types";
 
-const CREW = ["Séamus Byrne", "Tom Walsh", "Niamh Cronin"];
-const SITES = ["Ó Riain, Glanmire", "Casey Builders", "Fitzgerald Heating", "Kelleher, Cobh", "Murphy, Douglas", "Walsh, Blarney", "Riverside Developments"];
+const CREW = ["Aoife Byrne", "Tomasz Kowalski", "Niall Sheridan"];
+const SITES = ["Niamh Gallagher, Terenure", "Halpin Property Management", "Dolphin's Barn Dental", "Greenhills Community Centre", "Colm Reilly, Walkinstown", "Siobhán Maher, Tallaght", "The Corner Press, Rathmines"];
 const SLA = 48;
 
 const clock = (h: number) => String(Math.floor(h)).padStart(2, "0") + ":" + (h % 1 >= 0.5 ? "30" : "00");

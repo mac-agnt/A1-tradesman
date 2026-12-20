@@ -25,7 +25,7 @@ const goTo = (v: any, key: string) => () => {
   all.find((x) => x.key === key)?.go();
 };
 
-type Tool = { label: string; icon: string; go: () => void };
+type Tool = { label: string; icon: string; go: () => void; lead?: boolean };
 
 export default function Home({ v }: { v: any }) {
   const empty = !!v.heliosEmpty;
@@ -58,7 +58,7 @@ export default function Home({ v }: { v: any }) {
               <div className="hm-hero">
                 <button type="button" className="hm-pill" onClick={v.goApprovals || goTo(v, "Approvals")}>
                   <span className="hm-pill-dot" aria-hidden="true" />
-                  <span>{sentence(v.approvalsPill)}</span>
+                  <span>{v.pillText || sentence(v.approvalsPill)}</span>
                   <span className="hm-pill-go" aria-hidden="true">
                     <Ico d="M5 12h13 M13 6.5 18.5 12 13 17.5" size={12} sw={2.2} />
                   </span>
@@ -84,9 +84,11 @@ export default function Home({ v }: { v: any }) {
                 aria-label="Ask Pulse"
               />
               <div className="hm-composer-bar">
-                <IconBtn label="Attach a record or file" onClick={v.openPalette}>
-                  <Ico d="M21.4 11.05 12.25 20.2a5 5 0 0 1-7.07-7.07l8.49-8.49a3.5 3.5 0 0 1 4.95 4.95l-8.49 8.49a2 2 0 0 1-2.83-2.83l7.78-7.78" size={16} sw={1.7} />
-                </IconBtn>
+                {v.role === "eugene" && (
+                  <IconBtn label="Attach a record or file" onClick={v.openPalette}>
+                    <Ico d="M21.4 11.05 12.25 20.2a5 5 0 0 1-7.07-7.07l8.49-8.49a3.5 3.5 0 0 1 4.95 4.95l-8.49 8.49a2 2 0 0 1-2.83-2.83l7.78-7.78" size={16} sw={1.7} />
+                  </IconBtn>
+                )}
                 <span className="hm-hint">
                   <Kbd>Enter</Kbd> to send, <Kbd>Shift</Kbd> <Kbd>Enter</Kbd> for a new line
                 </span>
@@ -98,16 +100,18 @@ export default function Home({ v }: { v: any }) {
             {empty && (
               <div className="hm-links">
                 {((v.composerTools || []) as Tool[]).map((t) => (
-                  <button key={t.label} type="button" className="hm-link" onClick={t.go}>
+                  <button key={t.label} type="button" className={t.lead ? "hm-link is-lead" : "hm-link"} onClick={t.go}>
                     <Ico d={t.icon} size={13} sw={1.7} />
                     {t.label}
                   </button>
                 ))}
-                <button type="button" className="hm-link" onClick={v.openPalette}>
-                  <Ico d="search" size={13} sw={1.8} />
-                  Search everything
-                  <Kbd>⌘K</Kbd>
-                </button>
+                {v.role === "eugene" && (
+                  <button type="button" className="hm-link" onClick={v.openPalette}>
+                    <Ico d="search" size={13} sw={1.8} />
+                    Search everything
+                    <Kbd>⌘K</Kbd>
+                  </button>
+                )}
               </div>
             )}
           </div>

@@ -112,7 +112,6 @@ export default function Brief({ v }: { v: any }) {
 
   const counts: Record<string, number> = { needs: open.length, agents: D.agents.length };
   D.areas.forEach((a) => (counts[a.id] = a.items.length));
-  const mins = D.agents.reduce((s, a) => s + a.mins, 0);
 
   return (
     <div className="bf-host">
@@ -164,7 +163,7 @@ export default function Brief({ v }: { v: any }) {
           <section className="bf-area" id="bf-agents" data-area="agents" data-say="agents" data-said={said("agents")} aria-label="Agents overnight">
             <Card className="bf-card" style={rise(4)}>
               <SectionHead icon={AGENTS_ICON} title="Agents overnight" count={D.agents.length} />
-              <p className="bf-area-sum">About {M.fmtMins(mins)} of work done before you woke. Nothing was sent without your yes.</p>
+              <p className="bf-area-sum">{D.agents.length} agents worked overnight. Nothing was sent without your yes.</p>
               <div className="bf-agents">
                 {D.agents.map((a) => (
                   <AgentRow key={a.id} a={a} fill={fill} />

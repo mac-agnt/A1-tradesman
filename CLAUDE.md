@@ -152,7 +152,7 @@ Change them in `src/App.tsx`, one colour each:
 - `dashboardBackdrop`: the abstract background behind the top of Metrics (hidden on light themes).
 - `recordsBackdrop`: the faint wash behind the New record dialog. `""` uses the theme's gradient. (Records pages no longer have a hero wash.)
 
-Theme colours (accent, surfaces, text) live in `src/styles/pulse.css` per `[data-theme]`. The default theme is `harbour`.
+Theme colours (accent, surfaces, text) live in `src/styles/pulse.css` per `[data-theme]`. The default theme is `light` (A1 light: the logo's orange on white); `harbour` (A1 dark) is its dark pair, the same orange on charcoal. The default is `theme` in `PulseLogic.js` state.
 Every theme must set `--panel` (the page inside the frame); a theme without one shows the wrong inside colour. New themes go in `THEMES` in `data.js` too, so Settings › Appearance lists them.
 
 ## Settings

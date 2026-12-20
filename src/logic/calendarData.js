@@ -1,83 +1,110 @@
 /* Seed data for Work › Calendar. Re-skin per client like data.js.
+   Illustrative demo data for A1 Tradesmen: only the company and Eugene Murphy are real.
    Days are relative, so the demo always opens on a full week:
    - series: repeat on ISO weekdays (1 = Monday ... 7 = Sunday)
    - events: day = days from this week's Monday (negative = earlier weeks)
    - tasks: due = days from today */
 
+/* Person keys are the lowercase first name without accents, shared with briefData.js and
+   TEAM_TODAY in data.js. `me` is the signed-in owner. Customers keep their own keys. */
 export const CAL_PEOPLE = {
-  me:     {name:"Martin Kilbride", initials:"MK", tint:"var(--accent)"},
-  aoife:  {name:"Aoife Nolan", initials:"AN", tint:"#9fd6f0"},
-  tom:    {name:"Tom Walsh", initials:"TW", tint:"#e6c78a"},
-  niamh:  {name:"Niamh Cronin", initials:"NC", tint:"#c8b4f0"},
-  seamus: {name:"Séamus Byrne", initials:"SB", tint:"#e2a08c"},
-  dermot: {name:"Dermot Casey", initials:"DC", tint:"#a8e0c0"},
-  brian:  {name:"Brian Hegarty", initials:"BH", tint:"#f0c48a"}
+  me:      {name:"Eugene Murphy", initials:"EM", tint:"var(--accent)"},
+  sinead:  {name:"Sinéad Walsh", initials:"SW", tint:"#9fd6f0"},
+  conor:   {name:"Conor Daly", initials:"CD", tint:"#e6c78a"},
+  orla:    {name:"Orla Keane", initials:"OK", tint:"#c8b4f0"},
+  declan:  {name:"Declan Farrell", initials:"DF", tint:"#e2a08c"},
+  marek:   {name:"Marek Nowak", initials:"MN", tint:"#a8e0c0"},
+  aoife:   {name:"Aoife Byrne", initials:"AB", tint:"#f0c48a"},
+  tomasz:  {name:"Tomasz Kowalski", initials:"TK", tint:"#9fd6f0"},
+  niall:   {name:"Niall Sheridan", initials:"NS", tint:"#e6c78a"},
+  dara:    {name:"Dara Kelly", initials:"DK", tint:"#c8b4f0"},
+  ciara:   {name:"Ciara Flynn", initials:"CF", tint:"#e2a08c"},
+  liam:    {name:"Liam O'Connor", initials:"LO", tint:"#a8e0c0"},
+  sean:    {name:"Seán Brennan", initials:"SB", tint:"#f0c48a"},
+  kevin:   {name:"Kevin Doyle", initials:"KD", tint:"#9fd6f0"},
+  fiona:   {name:"Fiona Brady", initials:"FB", tint:"#e6c78a"}
 };
 
 /* kind: meeting | call | routine (an agent runs it) | focus (time blocked for work) */
 export const CAL_SERIES = [
   {id:"s-brief", title:"Morning briefing", kind:"routine", days:[1,2,3,4,5], start:"07:00", end:"07:30",
-   agent:"Briefing Agent", note:"Reads the whole business overnight and posts the two things that need you to Home and WhatsApp."},
-  {id:"s-report", title:"Weekly management report", kind:"routine", days:[1], start:"08:00", end:"08:30",
-   agent:"Chief of Staff", note:"Pulls last week's numbers from every area and sends one page to the management team."},
-  {id:"s-huddle", title:"Counter huddle", kind:"meeting", days:[1,2,3,4,5], start:"08:30", end:"09:00",
-   who:["me","niamh","tom"], place:"Little Island trade counter"},
-  {id:"s-dispatch", title:"Van dispatch", kind:"meeting", days:[1,2,3,4,5], start:"08:45", end:"09:20",
-   who:["tom","seamus"], place:"Yard"},
-  {id:"s-chase", title:"Chase unpaid invoices", kind:"routine", days:[1,2,3,4,5], start:"09:30", end:"10:00",
-   agent:"Finance Agent", note:"Drafts reminders for invoices past 14 days and parks them for Aoife to approve."},
-  {id:"s-stock", title:"Weekly stock check", kind:"routine", days:[4], start:"09:30", end:"10:15",
-   agent:"Stock Watch", note:"Compares reorder points against the week's jobs and raises the purchase order lines."},
-  {id:"s-supplier-tue", title:"Supplier calls", kind:"call", days:[2], start:"14:00", end:"17:30",
-   who:["me","aoife"], meet:true},
-  {id:"s-supplier-thu", title:"Supplier calls", kind:"call", days:[4], start:"10:30", end:"13:30",
-   who:["me","aoife"], meet:true},
-  {id:"s-timesheet", title:"Timesheet reminder", kind:"routine", days:[5], start:"15:00", end:"15:20",
-   agent:"Operations", note:"Nudges anyone without a timesheet for the week."},
+   agent:"Briefing agent", note:"Reads calls, jobs, projects and billing overnight and posts the things that need you to Home and WhatsApp."},
+  {id:"s-reception", title:"Reception summary", kind:"routine", days:[1,2,3,4,5,6,7], start:"07:30", end:"07:45",
+   agent:"Reception agent", note:"Sums up yesterday's calls: who rang, what was booked and what went to the duty team."},
+  {id:"s-watch", title:"Project watch", kind:"routine", days:[1,2,3,4,5], start:"08:00", end:"08:20",
+   agent:"Project watch agent", note:"Checks each project's required jobs, deliveries and sign-offs, and flags anything that holds up the next trade."},
+  {id:"s-ops", title:"Weekly ops meeting", kind:"meeting", days:[1], start:"08:30", end:"09:15",
+   who:["me","sinead","conor","declan"], place:"Walkinstown yard"},
+  {id:"s-quotes", title:"Quote follow-ups", kind:"routine", days:[2,4], start:"10:00", end:"10:30",
+   agent:"Quote follow-up agent", note:"Drafts a follow-up for every quote with no reply after three days and parks it for Orla."},
+  {id:"s-billing", title:"Billing run", kind:"routine", days:[1,2,3,4,5], start:"15:00", end:"15:30",
+   agent:"Billing agent", note:"Drafts an invoice for every job that passed close-out and parks it for Marek to review."},
+  {id:"s-dispatch", title:"Dispatch plan", kind:"routine", days:[1,2,3,4,5], start:"16:00", end:"16:30",
+   agent:"Dispatch agent", note:"Builds tomorrow's plan from the booked jobs, each trade's skills and the areas they are in."},
+  {id:"s-plan", title:"Confirm tomorrow's plan", kind:"meeting", days:[1,2,3,4,5], start:"16:45", end:"17:00",
+   who:["conor","sinead"], place:"Walkinstown yard"},
   {id:"s-oncall", title:"Weekend on-call handover", kind:"routine", days:[5], start:"16:30", end:"17:00",
-   agent:"Chief of Staff", note:"Hands the weekend call-out rota to whoever is on."}
+   agent:"Weekend handover", note:"Sends the open jobs and the on-call rota to whoever has the weekend."},
+  {id:"s-closeout", title:"Close-out check", kind:"routine", days:[1,2,3,4,5], start:"17:15", end:"17:35",
+   agent:"Job close-out agent", note:"Checks every visit closed today for photos, notes and a customer sign-off, and asks for anything missing."}
 ];
 
+/* Days from this week's Monday to today (Monday = 0). The live story is told as "today",
+   "tomorrow" and "the day after", so those events are placed from TODAY and land on the
+   right day whenever the demo is opened. Everything else sits on a fixed day of the week. */
+const TODAY = (new Date().getDay() + 6) % 7;
+
 export const CAL_EVENTS = [
-  {day:-5, title:"Casey Builders site walk", kind:"meeting", start:"11:00", end:"12:00", who:["me","dermot"], place:"Carrigaline phase two"},
-  {day:-3, title:"Gas Safe audit prep", kind:"focus", start:"14:00", end:"16:00", who:["me","seamus"]},
-  {day:-2, title:"Fitzgerald Heating credit review", kind:"call", start:"10:00", end:"10:45", who:["me","aoife"], meet:true},
-  {day:0, title:"Gas Safe renewal, Séamus", kind:"meeting", start:"15:30", end:"16:30", who:["me","seamus"], place:"Head office"},
-  {day:0, title:"Fitzgerald Heating quote", kind:"call", start:"18:00", end:"18:30", who:["me"], meet:true},
-  {day:1, title:"Riverside block C handover", kind:"meeting", start:"11:00", end:"11:45", who:["me","tom"], place:"Riverside, Douglas"},
-  {day:1, title:"Van 04 inspection", kind:"meeting", start:"12:15", end:"13:00", who:["tom"], place:"Ballincollig depot"},
-  {day:2, title:"Casey Builders account review", kind:"call", start:"10:15", end:"11:15", who:["me","aoife","dermot"], meet:true},
-  {day:2, title:"Lease call, Hegarty Property", kind:"call", start:"15:00", end:"15:45", who:["me","brian"], meet:true},
-  {day:2, title:"Call Dermot about copper", kind:"call", start:"16:15", end:"16:30", who:["me","dermot"]},
-  {day:3, title:"Ballincollig lease decision", kind:"meeting", start:"12:00", end:"12:45", who:["me","tom"], place:"Head office"},
-  {day:4, title:"Month-end review with Aoife", kind:"call", start:"15:30", end:"17:45", who:["me","aoife"], meet:true},
-  {day:5, title:"Mallow yard stock count", kind:"focus", start:"08:00", end:"10:15", who:["me","niamh"], place:"Mallow yard"},
-  {day:7, title:"Q1 pricing review", kind:"meeting", start:"10:00", end:"11:30", who:["me","aoife","tom"], place:"Head office"},
-  {day:8, title:"Depot move, removals", kind:"focus", start:"10:30", end:"13:00", who:["me","tom","niamh"], place:"Ballincollig depot"},
-  {day:9, title:"Munster Plumbing account meeting", kind:"meeting", start:"14:00", end:"15:00", who:["me","aoife"]},
-  {day:11, title:"Christmas opening hours sign-off", kind:"call", start:"11:00", end:"11:30", who:["me","niamh"], meet:true}
+  {day:-5, title:"Greenhills Community Centre roof walk", kind:"meeting", start:"10:00", end:"11:00", who:["me","liam"], place:"Greenhills Community Centre"},
+  {day:-3, title:"Halpin Property Management account review", kind:"call", start:"13:30", end:"14:15", who:["me","orla"], meet:true},
+  {day:1, title:"Supplier call, Naas Road Paint & Decor", kind:"call", start:"09:30", end:"10:00", who:["me","declan"], meet:true},
+  {day:2, title:"Surgery refit survey, Dolphin's Barn Dental", kind:"meeting", start:"13:30", end:"14:30", who:["me","sean"], place:"Dolphin's Barn Dental"},
+  {day:3, title:"Hire yard review with Kevin", kind:"meeting", start:"13:00", end:"13:45", who:["me","kevin"], place:"Walkinstown yard"},
+  {day:4, title:"Project review with Declan", kind:"meeting", start:"09:30", end:"10:30", who:["me","declan"], place:"Walkinstown yard"},
+  {day:9, title:"Campaign review with Orla", kind:"meeting", start:"13:00", end:"14:00", who:["me","orla"], place:"Walkinstown yard"},
+  {day:10, title:"Ballymount Roofing Supplies account call", kind:"call", start:"10:00", end:"10:45", who:["me","liam"], meet:true},
+  {day:11, title:"On-call rota sign-off", kind:"call", start:"09:30", end:"10:00", who:["me","sinead"], meet:true},
+
+  /* Today */
+  {day:TODAY, title:"Living room repaint, Eimear Dowling", kind:"focus", start:"08:30", end:"15:30", who:["dara"], place:"Crumlin"},
+  {day:TODAY, title:"Radiator replacement, Ronan Clarke", kind:"focus", start:"09:00", end:"12:00", who:["tomasz"], place:"Rathfarnham"},
+  {day:TODAY, title:"Boiler service, Halpin Property Management", kind:"focus", start:"10:30", end:"12:30", who:["aoife"], place:"Rathfarnham"},
+  {day:TODAY, title:"Skip delivery, Mick Brophy", kind:"focus", start:"10:30", end:"11:30", who:["kevin"], place:"Greenhills"},
+  {day:TODAY, title:"Quote review with Orla", kind:"meeting", start:"11:30", end:"12:15", who:["me","orla"], place:"Walkinstown yard"},
+  {day:TODAY, title:"Supplier call, Liffey Plumbing Supplies", kind:"call", start:"12:30", end:"12:50", who:["declan"]},
+  {day:TODAY, title:"Billing review with Marek", kind:"meeting", start:"16:00", end:"16:30", who:["me","marek"], place:"Walkinstown yard"},
+
+  /* Tomorrow: P-207 as planned. Aoife Byrne is left free from 14:00 to 16:00 and Kevin Doyle at 08:00. */
+  {day:TODAY + 1, title:"P-207 plumbing fit-out", kind:"focus", start:"08:00", end:"12:30", who:["tomasz"], place:"The Corner Press, Rathmines"},
+  {day:TODAY + 1, title:"Boiler service, Dolphin's Barn Dental", kind:"focus", start:"08:30", end:"10:00", who:["aoife"], place:"Dolphin's Barn"},
+  {day:TODAY + 1, title:"P-207 site meeting with Fiona Brady", kind:"meeting", start:"15:30", end:"16:15", who:["me","declan","fiona"], place:"The Corner Press, Rathmines"},
+
+  /* The day after, and on */
+  {day:TODAY + 2, title:"P-207 painting", kind:"focus", start:"08:00", end:"16:00", who:["dara"], place:"The Corner Press, Rathmines"},
+  {day:TODAY + 2, title:"Roof survey, Halpin Property Management", kind:"meeting", start:"10:00", end:"11:00", who:["liam"], place:"Rathfarnham"},
+  {day:TODAY + 3, title:"Portaloo delivery, Pat and Mary Duffy", kind:"focus", start:"10:30", end:"11:30", who:["kevin"], place:"Drimnagh"}
 ];
 
 /* All-day checklists on the given weekdays. The first one is already ticked on past days. */
 export const CAL_CHECKLISTS = [
-  {title:"Van safety checks", days:[1,3,5]},
-  {title:"Counter opening checklist", days:[1,3,5]},
-  {title:"Credit control review", days:[1,3,5]}
+  {title:"Van checks", days:[1,3,5]},
+  {title:"Hire yard count", days:[1,3,5]},
+  {title:"Close-out photo review", days:[1,3,5]}
 ];
 
 /* Up next. leverage: 1 to 5, how much finishing it moves the business. mins: how long it takes. */
 export const CAL_TASKS = [
-  {title:"Chase INV-10428, Dunne & Sons", due:-2, leverage:5, priority:"High", mins:30},
-  {title:"Send Dunne & Sons payment plan", due:0, leverage:5, priority:"High", mins:30},
-  {title:"Approve purchase order PO-4471", due:0, leverage:5, priority:"High", mins:15},
-  {title:"Ballincollig lease decision", due:1, leverage:5, priority:"High", mins:60},
-  {title:"Review the Xero posting rules", due:1, leverage:4, priority:"Medium", mins:45},
-  {title:"Reassign Van 04 jobs off Ballincollig", due:0, leverage:4, priority:"High", mins:45},
-  {title:"Month-end accruals", due:2, leverage:4, priority:"Medium", mins:60},
-  {title:"Sign off August counter stocktake", due:-5, leverage:3, priority:"Medium", mins:30},
-  {title:"Call Casey Builders about Thursday", due:0, leverage:3, priority:"Medium", mins:15},
-  {title:"Review the Q1 price list", due:2, leverage:3, priority:"Medium", mins:45},
-  {title:"Renew Séamus's Gas Safe certificate", due:5, leverage:3, priority:"Medium", mins:30},
-  {title:"Book removals for the depot move", due:6, leverage:2, priority:"Low", mins:30},
-  {title:"Update the installer onboarding page", due:9, leverage:2, priority:"Low", mins:45}
+  {title:"Approve the alternative delivery for P-207", due:0, leverage:5, priority:"High", mins:10},
+  {title:"Release the invoice for J-1019, Paul Hennessy", due:0, leverage:5, priority:"High", mins:15},
+  {title:"Allocate the Kimmage skip collection, J-1027", due:0, leverage:5, priority:"High", mins:10},
+  {title:"Reply to Fiona Brady about the Rathmines shop", due:0, leverage:4, priority:"High", mins:15},
+  {title:"Ask Declan to review close-out photos on painting visits", due:1, leverage:4, priority:"Medium", mins:20},
+  {title:"Read the bathroom refit quote for Deirdre Lynch", due:1, leverage:4, priority:"Medium", mins:30},
+  {title:"Sign off last week's timesheets", due:-2, leverage:3, priority:"Medium", mins:20},
+  {title:"Answer Greenhills Community Centre on the earlier start", due:0, leverage:3, priority:"Medium", mins:15},
+  {title:"Review the Google Ads plumbing campaign with Orla", due:2, leverage:3, priority:"Medium", mins:30},
+  {title:"Agree the roof survey scope for Halpin Property Management", due:2, leverage:3, priority:"Medium", mins:30},
+  {title:"Confirm next week's on-call rota with Sinéad", due:3, leverage:3, priority:"Medium", mins:15},
+  {title:"Check portaloo stock before the Drimnagh job", due:5, leverage:2, priority:"Low", mins:20},
+  {title:"Update the new starter page for tradespeople", due:9, leverage:2, priority:"Low", mins:45}
 ];

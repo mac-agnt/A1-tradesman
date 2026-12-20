@@ -272,3 +272,7 @@
   .hm-think{animation:none;background:none;color:var(--dim)}
   .hm-bar::after{animation:none}
 }
+
+/* The one lead link under the ask box: Run incoming call. */
+.hm-link.is-lead{background:var(--accent-fill,var(--accent));border-color:transparent;color:var(--on-accent);font-weight:600}
+.hm-link.is-lead:hover{background:var(--accent-fill,var(--accent));border-color:transparent;color:var(--on-accent);filter:brightness(1.06)}

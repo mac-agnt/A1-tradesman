@@ -13,7 +13,7 @@ import "../../styles/tasks.css";
 
 const cls = (...xs: (string | false | null | undefined)[]) => xs.filter(Boolean).join(" ");
 
-/** "PURCHASE ORDER" → "Purchase order". */
+/** "DELIVERY CHANGE" → "Delivery change". */
 export const sentence = (s: unknown) => {
   const t = String(s ?? "");
   return t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : t;
@@ -34,7 +34,7 @@ const toneOfDot = (d: unknown): Tone => {
   return /--ok/.test(s) ? "ok" : /--warn/.test(s) ? "warn" : /--bad/.test(s) ? "bad" : "neutral";
 };
 
-/** An avatar from initials (tasks carry "AN", not a full name). */
+/** An avatar from initials (tasks carry "EM", not a full name). */
 export function Who({ ini, name, size = 24 }: { ini: string; name?: string; size?: number }) {
   const label = name || ini;
   return (

@@ -1,0 +1,83 @@
+/* A1 Tradesmen pages. Theme tokens only. Sizes are layout pixels (the whole app scales);
+   narrow layouts use container queries, never viewport units or @media widths. */
+
+.a1-link{appearance:none;border:0;background:none;padding:0;font:inherit;color:var(--ink);cursor:pointer;text-align:left;
+  text-decoration:underline;text-decoration-color:var(--border-strong);text-underline-offset:3px;transition:text-decoration-color .2s var(--ease)}
+.a1-link:hover{text-decoration-color:var(--accent)}
+.a1-link:focus-visible,.a1-num:focus-visible{outline:2px solid var(--accent-line);outline-offset:2px;border-radius:6px}
+.a1-refs{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px}
+.a1-none{font-size:13px;color:var(--warn)}
+.a1-quiet{margin:0;font-size:13px;line-height:1.5;color:var(--faint)}
+
+/* a number that opens its records */
+.a1-num{appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;padding:10px 12px;border-radius:12px;
+  border:1px solid transparent;background:none;font:inherit;text-align:left;cursor:pointer;
+  transition:background-color .2s var(--ease),border-color .2s var(--ease),transform .16s var(--ease)}
+.a1-num:hover{background:var(--surface-2);border-color:var(--border)}
+.a1-num:active{transform:scale(.98)}
+.a1-num.is-static{cursor:default}
+.a1-num.is-static:hover{background:none;border-color:transparent}
+.a1-num-v{font-size:24px;font-weight:600;letter-spacing:-.8px;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.a1-num-l{font-size:12px;color:var(--dim)}
+.a1-num-n{font-size:11.5px;color:var(--faint)}
+.a1-num.is-ok .a1-num-v{color:var(--ok)}
+.a1-num.is-warn .a1-num-v{color:var(--warn)}
+.a1-num.is-bad .a1-num-v{color:var(--bad)}
+
+/* label and value pairs */
+.a1-kv{margin:0;display:grid;gap:9px}
+.a1-kv>div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;align-items:baseline}
+.a1-kv dt{font-size:12px;color:var(--faint)}
+.a1-kv dd{margin:0;font-size:13px;line-height:1.45;color:var(--body);overflow-wrap:anywhere}
+
+/* event trail */
+.a1-trail{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.a1-trail li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:2px 14px;padding:9px 0 9px 16px;border-left:1px solid var(--border)}
+.a1-trail li::before{content:"";position:absolute;left:-4px;top:15px;width:7px;height:7px;border-radius:999px;background:var(--border-strong)}
+.a1-trail li.is-manual::before{background:var(--warn)}
+.a1-trail time{grid-row:1 / span 2;font-family:var(--mono);font-size:11.5px;color:var(--faint);padding-top:1px;white-space:nowrap}
+.a1-trail-who{font-size:11.5px;color:var(--faint)}
+.a1-trail li.is-manual .a1-trail-who{color:var(--warn)}
+.a1-trail p{margin:0;font-size:13px;line-height:1.45;color:var(--body)}
+
+/* a customer message */
+.a1-sms{margin:0;display:grid;gap:6px;justify-items:start}
+.a1-sms figcaption{font-size:11.5px;color:var(--faint)}
+.a1-sms blockquote{margin:0;max-width:44ch;padding:10px 14px;border-radius:16px 16px 16px 5px;background:var(--surface-2);border:1px solid var(--border);
+  font-size:13px;line-height:1.5;color:var(--ink)}
+
+/* a sample evidence tile */
+.a1-photo{margin:0;display:grid;gap:6px;min-width:0}
+.a1-photo>div{position:relative;aspect-ratio:4 / 3;border-radius:12px;border:1px solid var(--border);overflow:hidden;
+  background:repeating-linear-gradient(135deg,var(--surface-2) 0 10px,var(--surface) 10px 20px)}
+.a1-photo.is-after>div{background:repeating-linear-gradient(45deg,var(--ok-soft) 0 10px,var(--surface) 10px 20px)}
+.a1-photo>div span{position:absolute;left:8px;top:8px;padding:2px 8px;border-radius:999px;background:var(--panel);border:1px solid var(--border);font-size:11px;color:var(--dim)}
+.a1-photo figcaption{display:grid;gap:1px;font-size:12px;color:var(--body);line-height:1.35}
+.a1-photo small{font-size:11px;color:var(--faint)}
+
+/* an inline note */
+.a1-note{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2)}
+.a1-note b{display:block;font-size:13px;font-weight:600;color:var(--ink)}
+.a1-note p{margin:2px 0 0;font-size:12.5px;line-height:1.45;color:var(--body)}
+.a1-note.is-bad{background:var(--bad-soft);border-color:transparent}
+.a1-note.is-bad b{color:var(--bad)}
+.a1-note.is-warn{background:var(--warn-soft);border-color:transparent}
+.a1-note.is-ok{background:var(--ok-soft);border-color:transparent}
+.a1-note.is-accent{background:var(--accent-soft);border-color:var(--accent-line)}
+
+/* plain form controls for the A1 pages */
+.a1-input,.a1-select,.a1-area{min-width:0;height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--ink);
+  font:inherit;font-size:13px;outline:0;transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.a1-area{height:auto;min-height:72px;padding:9px 12px;line-height:1.45;resize:vertical}
+.a1-input:focus,.a1-select:focus,.a1-area:focus{border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-faint)}
+.a1-label{display:grid;gap:5px;font-size:12px;color:var(--dim)}
+.a1-form{display:grid;gap:12px}
+.a1-err{margin:0;font-size:12.5px;color:var(--bad)}
+.a1-stack{display:grid;gap:12px}
+.a1-rowx{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+@container app (max-width:760px){
+  .a1-kv>div{grid-template-columns:104px minmax(0,1fr)}
+  .a1-trail li{grid-template-columns:minmax(0,1fr)}
+  .a1-trail time{grid-row:auto}
+}

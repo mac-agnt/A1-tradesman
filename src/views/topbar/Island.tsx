@@ -235,7 +235,8 @@ export default function Island({ v }: { v: any }) {
     setPromoted(null);
     // An agent's "done" stays a moment longer: it is a face you can read, not a tick that flashes.
     later_(() => setDone((d) => (d && d.need.key === n.key ? null : d)), AGENT[n.by || ""] ? 2600 : 1150);
-    say({ text: label + ": " + n.subject, undo: () => N.reopen(n.key, n.approval) });
+    // A decision the demo store carries out (it moves visits, releases an invoice) has no undo here.
+    say({ text: label + ": " + n.subject, undo: N.owned?.(n.key) ? undefined : () => N.reopen(n.key, n.approval) });
   };
   const run = (n: M.Need) => {
     if (busy) return;

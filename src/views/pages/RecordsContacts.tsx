@@ -15,9 +15,9 @@ const ALL: Person[] = (CONTACTS as unknown as string[][]).map((c) => ({ name: c[
 const EVENTS = ([] as string[][]).concat(DATA_EVENTS as unknown as string[][], PEOPLE_EVENTS as unknown as string[][], AI_EVENTS as unknown as string[][]);
 const ROSTER = PEOPLE as unknown as string[][];
 const ORG_ROWS = ORGS as unknown as string[][];
-const TONE: Record<string, Tone> = { staff: "accent", watch: "warn", "on stop": "bad" };
-const TINT: Record<string, string> = { staff: "var(--accent)", customer: "var(--ink)", supplier: "var(--dim)", watch: "var(--warn)", "on stop": "var(--bad)" };
-const ATTENTION = ["on stop", "watch"];
+const TONE: Record<string, Tone> = { staff: "accent", watch: "warn", "on hold": "bad" };
+const TINT: Record<string, string> = { staff: "var(--accent)", customer: "var(--ink)", supplier: "var(--dim)", watch: "var(--warn)", "on hold": "var(--bad)" };
+const ATTENTION = ["on hold", "watch"];
 const NO_EDITS: Edits = { archived: {}, tags: {} };
 
 const cx = (...xs: (string | false | null | undefined)[]) => xs.filter(Boolean).join(" ");
@@ -418,9 +418,9 @@ export default function RecordsContacts({ v }: Props) {
   const attention = everyone.filter((p) => tagsOf(p).some((t) => ATTENTION.includes(t)));
   const owed = uniq(attention.map((p) => orgRow(p)).filter(Boolean)).reduce((s, o) => s + euros(o?.[2]), 0);
   const fresh = NEW_NAMES.filter((n) => !ALL.some((p) => p.org === n || p.name === n));
-  const onStop = everyone.filter((p) => tagsOf(p).includes("on stop")).length;
+  const onStop = everyone.filter((p) => tagsOf(p).includes("on hold")).length;
   const meta = [plural(everyone.length, "contact"), plural(uniq(everyone.map((p) => p.org)).length, "organisation")]
-    .concat(onStop ? [`${onStop} on stop`] : [])
+    .concat(onStop ? [`${onStop} on hold`] : [])
     .concat(archivedN ? [`${archivedN} archived`] : [])
     .join(" · ");
 
@@ -672,7 +672,7 @@ export default function RecordsContacts({ v }: Props) {
           </div>
         </Card>
 
-        <Card title="Needs attention" meta={attention.length ? "On stop or on watch" : undefined} style={{ "--i": 3 } as CSSProperties}>
+        <Card title="Needs attention" meta={attention.length ? "On hold or on watch" : undefined} style={{ "--i": 3 } as CSSProperties}>
           <div className="rc-big-row">
             <b className="rc-big is-md">{attention.length}</b>
             {owed > 0 && (
@@ -699,7 +699,7 @@ export default function RecordsContacts({ v }: Props) {
                 </button>
               );
             })}
-            {attention.length === 0 && <p className="rc-note">Nobody is on stop or on watch.</p>}
+            {attention.length === 0 && <p className="rc-note">Nobody is on hold or on watch.</p>}
           </div>
         </Card>
       </div>

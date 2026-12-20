@@ -360,3 +360,15 @@
 .isl-text.is-work .as-row{gap:6px;font-size:11px;letter-spacing:0}
 .isl-text.is-work .as-row svg{width:11px;height:11px}
 @media (prefers-reduced-motion:reduce){.isl-bot-face{animation:none}}
+
+/* Demo data chip: discreet, always there. */
+.tb-demo{height:32px;display:inline-flex;align-items:center;gap:8px;padding:0 10px 0 4px;border-radius:999px;border:1px dashed var(--border-strong);background:none;
+  color:var(--dim);font:inherit;font-size:12px;cursor:pointer;white-space:nowrap;flex:none;transition:border-color .2s var(--ease),color .2s var(--ease)}
+.tb-demo:hover,.tb-demo.is-open{border-color:var(--accent-line);color:var(--ink)}
+.tb-demo:focus-visible{outline:2px solid var(--accent-line);outline-offset:2px}
+.tb-demo-tag{height:22px;display:inline-flex;align-items:center;padding:0 9px;border-radius:999px;background:var(--warn-soft);color:var(--warn);font-size:11.5px;font-weight:600}
+.tb-demo-clock{font-family:var(--mono);font-variant-numeric:tabular-nums}
+@container topbar (max-width:1240px){.tb-demo-clock{display:none}.tb-demo{padding-right:8px}}
+@container topbar (max-width:640px){.tb-demo svg{display:none}.tb-demo{padding:0 4px;border:0}}
+
+@container topbar (max-width:480px){.tb-demo-word{display:none}.tb-demo-tag{padding:0 7px;font-size:11px}.tb-demo{padding:0 2px}.isl .isl-stat{display:none}.isl{padding-right:6px}}

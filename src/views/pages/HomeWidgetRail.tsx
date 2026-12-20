@@ -5,6 +5,7 @@ import { KPI_DEFS } from "../../logic/data";
 import BriefWidget from "./brief/BriefWidget";
 import { Ico } from "./work/Ico";
 import HomeBots from "./HomeBots";
+import { HomeWidgets } from "./a1/HomeWidgets";
 
 /* Home's right rail: the flip clock, then the widgets the owner chose (Morning brief,
    Agents, My work, Today's numbers, Site visits, Activity) as cards. Edit adds
@@ -214,7 +215,7 @@ function VisitsWidget({ v, i, edit, leaving, remove }: W) {
       className={cls("hm-w", edit && "is-edit", leaving && "is-leaving")}
       style={{ "--i": i } as CSSProperties}
       title="Site visits this week"
-      meta={visits.length + " booked" + (flagged ? " · " + flagged + " needs an installer" : "")}
+      meta={visits.length + " booked" + (flagged ? " · " + flagged + " needs a crew" : "")}
       actions={edit ? <Remove what="Site visits" on={remove} /> : undefined}
     >
       {visits.map((x) => {
@@ -230,7 +231,7 @@ function VisitsWidget({ v, i, edit, leaving, remove }: W) {
               <b>{what}</b>
               {where.length > 0 && <small>{where.join(" · ")}</small>}
             </span>
-            <i className="hm-visit-dot" style={{ "--c": x.dot } as CSSProperties} aria-label={x.dot === "var(--warn)" ? "Needs an installer" : "Booked"} />
+            <i className="hm-visit-dot" style={{ "--c": x.dot } as CSSProperties} aria-label={x.dot === "var(--warn)" ? "Needs a crew" : "Booked"} />
           </div>
         );
       })}
@@ -274,7 +275,9 @@ function ActivityWidget({ v, i, edit, leaving, remove }: W) {
 export default function HomeWidgetRail({ v }: Props) {
   const edit = !!v.widgetEdit;
   const [out, leave] = useLeave();
-  const show = v.show || {};
+  // The duty coordinator's Home carries the A1 widgets only: the brief, the agents' decisions and Eugene's work are his.
+  const owner = v.role === "eugene";
+  const show = owner ? v.show || {} : {};
   let n = 0;
   const w = (key: string, remove: () => void) => ({ v, i: n++, edit, leaving: !!out[key], remove: () => leave(key, remove) });
   const parts: ReactNode[] = [];
@@ -291,7 +294,8 @@ export default function HomeWidgetRail({ v }: Props) {
 
   return (
     <aside className="hm-rail" aria-label="Widgets">
-      <div className="hm-railbar">
+      <HomeWidgets />
+      {owner && <div className="hm-railbar">
         <span>{sentence(v.widgetHint)}</span>
         <IconBtn label="Change background" className="hm-x" onClick={v.toggleBgMenu}>
           <Ico d="image" size={14} sw={1.8} />
@@ -299,7 +303,7 @@ export default function HomeWidgetRail({ v }: Props) {
         <Btn size="sm" variant={edit ? "primary" : "secondary"} aria-pressed={edit} icon={<Ico d={edit ? "check" : "pen"} size={13} sw={edit ? 2.4 : 1.8} />} onClick={v.toggleWidgetEdit}>
           {v.widgetEditLabel}
         </Btn>
-      </div>
+      </div>}
       {edit && (
         <div className="hm-add">
           <p>Add a widget</p>
@@ -315,7 +319,7 @@ export default function HomeWidgetRail({ v }: Props) {
         </div>
       )}
       {parts}
-      {parts.length === 0 && !edit && (
+      {owner && parts.length === 0 && !edit && (
         <Chip>No widgets. Use Edit to add some.</Chip>
       )}
     </aside>

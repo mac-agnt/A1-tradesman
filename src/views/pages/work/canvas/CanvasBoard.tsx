@@ -12,7 +12,8 @@ type Props = {
 const eur = (n: number) => "€" + Math.round(n).toLocaleString("en-IE");
 const TAGS = ["High", "Medium", "Low"];
 const tagTone = (t?: string): Tone => (t === "High" ? "bad" : t === "Medium" ? "warn" : "neutral");
-const WHO = ["me", "aoife", "tom", "niamh", "seamus"];
+/* Everyone a card can belong to: the people in the canvas seed (canvasData.js), not the file stand-ins. */
+const WHO = Object.keys(PEOPLE).filter((k) => PEOPLE[k]?.initials);
 
 export function Avatar({ who, size = 22 }: { who: string; size?: number }) {
   const p = PEOPLE[who];
@@ -136,7 +137,7 @@ export default function CanvasBoard({ board, kind, update }: Props) {
                 <div className="cv-owner-pick">
                   <Avatar who={c.who} />
                   <select className="cv-select cv-select-bare" value={c.who} onChange={(e) => patchCard(c.id, { who: e.target.value })} aria-label="Owner">
-                    {WHO.map((w) => <option key={w} value={w}>{PEOPLE[w].short}</option>)}
+                    {WHO.map((w) => <option key={w} value={w}>{PEOPLE[w]?.short ?? w}</option>)}
                   </select>
                 </div>
                 <select className="cv-select" value={c.col} onChange={(e) => patchCard(c.id, { col: e.target.value })} aria-label="Status">

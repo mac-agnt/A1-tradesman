@@ -152,6 +152,33 @@ function Crumbs({ v }: { v: any }) {
   );
 }
 
+/* "Demo data": always on screen, in every view. It shows the demo's own clock and holds the
+   controls that move it on (to the next visit booked in the demo, an hour, the next morning)
+   and "Reset demo", which reseeds everything and returns to Eugene's Home. */
+type Demo = { label: string; visit: { label: string; go: () => void } | null; hour: () => void; morning: () => void; atEnd: boolean; reset: () => void };
+function DemoChip({ demo }: { demo?: Demo }) {
+  if (!demo) return null;
+  const items: MenuItem[] = [];
+  if (demo.visit) items.push({ label: demo.visit.label, onSelect: demo.visit.go });
+  if (!demo.atEnd) items.push({ label: "Move on one hour", onSelect: demo.hour }, { label: "Move to 08:00 tomorrow", onSelect: demo.morning });
+  if (items.length) items.push("divider");
+  items.push({ label: "Reset demo", danger: true, onSelect: demo.reset });
+  return (
+    <Menu
+      label="Demo data and clock"
+      align="end"
+      items={items}
+      trigger={(open, toggle) => (
+        <button type="button" className={open ? "tb-demo is-open" : "tb-demo"} onClick={toggle} aria-haspopup="menu" aria-expanded={open} title="Everything here is illustrative demo data. Nothing is sent or called.">
+          <span className="tb-demo-tag">Demo<span className="tb-demo-word">&nbsp;data</span></span>
+          <span className="tb-demo-clock">{demo.label}</span>
+          <Chev />
+        </button>
+      )}
+    />
+  );
+}
+
 /* The top bar: back and forward, switchable breadcrumbs, the island, search, team
    and tools. Pages with their own sections (Activity, Settings) get a sliding
    segmented control on a second row, so the bar never has to squeeze them. */
@@ -174,21 +201,20 @@ export default function TopBar({ v }: { v: any }) {
           </div>
           <Crumbs v={v} />
         </div>
-        <div className="tb-mid">
-          <Island v={v} />
-        </div>
+        <div className="tb-mid">{v.role === "eugene" && <Island v={v} />}</div>
         <div className="tb-right">
-          <button className="tb-search" onClick={v.openPalette} title={v.searchHint} aria-label={v.searchHint}>
+          <DemoChip demo={v.demo} />
+          {v.role === "eugene" && <button className="tb-search" onClick={v.openPalette} title={v.searchHint} aria-label={v.searchHint}>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" style={{ flex: "none" }} aria-hidden="true">
               <path d="m21 21-4.3-4.3 M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0" />
             </svg>
             <span>{v.searchHint || "Search"}</span>
             <kbd>⌘K</kbd>
-          </button>
+          </button>}
           {v.barOpen && (
             <>
               <span className="tb-rule" aria-hidden="true" />
-              <TeamNow v={v} />
+              {v.role !== "engineer" && <TeamNow v={v} />}
               <button className="tb-btn" onClick={v.toggleTheme} title={v.themeLabel} aria-label={v.themeLabel}>
                 <span style={{ position: "relative", width: 17, height: 17, flex: "none", display: "block" }}>
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={css(v.sunStyle)}>

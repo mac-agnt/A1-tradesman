@@ -3,6 +3,7 @@ import { InsightList, InsightTiles, leadFigure } from "../../components/insight"
 import { ORCH } from "../../logic/orgData";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { pickAnswer } from "../../logic/data";
+import { liveAnswer } from "../../a1/answers";
 import { Btn, Chip, IconBtn, Menu, Seg, type MenuItem, type Tone } from "../../components/ui";
 import "../../styles/agents.css";
 import "../../styles/agent.css";
@@ -266,7 +267,7 @@ export default function HeliosMini({ v }: Props) {
                     );
                   // The answer's rows and actions come from the same lookup that wrote its text.
                   const q = i > 0 && isYou(thread[i - 1]) ? str(thread[i - 1].text) : "";
-                  const found = q ? (pickAnswer(q) as unknown as Answer) : null;
+                  const found = q ? (liveAnswer(pickAnswer(q) as never) as unknown as Answer) : null;
                   const a = found && found.text === m.text ? found : null;
                   const rows = a ? answerRows(a) : { kv: false, items: [] as Row[] };
                   const acts = a ? [...(a.actions || [])].sort((x, y) => y[1] - x[1]) : [];

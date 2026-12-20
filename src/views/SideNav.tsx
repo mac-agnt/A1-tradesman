@@ -102,13 +102,15 @@ type Pin = { key: string; label: string; sub: string; d: string; swatch?: string
      (Agents, Approvals, Records, Work, Activity). Each folds down to just the page you are on.
    Records, Work and Agents nest their tabs; the group you are in opens by itself.
    Hover any row for its pin. One highlight slides to whatever is active. */
-export default function SideNav({ side, open, create, onSearch }: { side: Side; open: boolean; create: MenuItem[]; onSearch: () => void }) {
+export default function SideNav({ side, open, create, onSearch, bare }: { side: Side; open: boolean; create: MenuItem[]; onSearch: () => void; bare?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const thumb = useRef<HTMLSpanElement>(null);
   const placed = useRef(false);
   const [groups, setGroups] = useState<Record<string, boolean>>({});
-  const [pins, setPins] = useStored<string[]>("pulse.rail.pins", []);
-  const [folds, setFolds] = useStored<Record<string, boolean>>("pulse.rail.folds", {});
+  // A1 starts with its own pages pinned under Home and Briefing, where the day is run from; the locked
+  // order below is untouched. A view only shows the pins it may open.
+  const [pins, setPins] = useStored<string[]>("pulse.rail.pins.a1", ["Calls", "Dispatch", "Jobs", "Sales", "Performance", "Approvals"]);
+  const [folds, setFolds] = useStored<Record<string, boolean>>("pulse.rail.folds.a1", { dashboards: true });
   // The list scrolls inside the rail. Whichever end has more to show gets a fade.
   const topEdge = useRef<HTMLSpanElement>(null);
   const endEdge = useRef<HTMLSpanElement>(null);
@@ -166,7 +168,7 @@ export default function SideNav({ side, open, create, onSearch }: { side: Side; 
     const t = thumb.current;
     if (!root || !t) return;
     const place = () => {
-      const el = root.querySelector<HTMLElement>('[data-on="1"]') || root.querySelector<HTMLElement>('[data-pin-on="1"]');
+      const el = root.querySelector<HTMLElement>('[data-pin-on="1"]') || root.querySelector<HTMLElement>('[data-on="1"]');   // a pinned page is lit where it is pinned
       if (!el) {
         t.style.opacity = "0";
         return;
@@ -295,7 +297,7 @@ export default function SideNav({ side, open, create, onSearch }: { side: Side; 
 
   return (
     <div className={open ? "sn" : "sn is-shut"}>
-      <div className="sn-tools">
+      {!bare && <div className="sn-tools">
         <Menu
           label="Create"
           items={create}
@@ -312,14 +314,14 @@ export default function SideNav({ side, open, create, onSearch }: { side: Side; 
             <kbd>⌘K</kbd>
           </button>
         )}
-      </div>
+      </div>}
 
       <div ref={box} className={"sn-list" + (edge.top ? "" : " is-scrolled") + (edge.end ? "" : " has-more")}>
         <span ref={thumb} className="sn-thumb" aria-hidden="true" />
         <span ref={topEdge} className="sn-edge" aria-hidden="true" />
         {side.top.map((it, i) => row(it, i))}
 
-        {open && resolved.length > 0 && (
+        {open && !bare && resolved.length > 0 && (
           <>
             <div className="sn-section is-static">Pinned</div>
             {resolved.map((p, i) => (

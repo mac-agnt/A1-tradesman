@@ -7,7 +7,6 @@ import { DASHBOARD_IDEAS } from "../../../logic/data";
 import KpiBackdrop from "../KpiBackdrop";
 import { ContribGrid, Delta, FlowBands, RankRows, RingSplit, Seg, Spark, StackedCols, TargetBars, TrendChart } from "./charts";
 import ActivityDrawer from "./Drawer";
-import Development from "./areas/Development";
 import Finance from "./areas/Finance";
 import Marketing from "./areas/Marketing";
 import Operations from "./areas/Operations";
@@ -21,7 +20,7 @@ type Kpi = { label: string; value: string; delta: string; hint: string; remove: 
 type Aspect = { id: string; label: string; color: string; custom?: boolean; active: boolean; pick: () => void };
 
 /* Each registered area gets its own dashboard concept; custom filters use the shared layout. */
-const CONCEPTS: Record<string, (p: AreaProps) => JSX.Element> = { sales: Sales, development: Development, marketing: Marketing, operations: Operations, finance: Finance, support: Support };
+const CONCEPTS: Record<string, (p: AreaProps) => JSX.Element> = { sales: Sales, marketing: Marketing, operations: Operations, finance: Finance, support: Support };
 
 /** Four across at most, and never a lone card on the last row. */
 const kpiCols = (n: number) => (n <= 4 ? Math.max(1, n) : n === 5 || n === 6 ? 3 : 4);
@@ -97,7 +96,7 @@ export default function Metrics({ v }: { v: any }) {
         <header className="mx-head">
           <div className="mx-head-text">
             <h1>Dashboards</h1>
-            <p>Revenue, cash and delivery across the business, set against the same months last year.</p>
+            <p>Revenue, cash and jobs across A1 Tradesmen, set against the same months last year.</p>
           </div>
           <div className="mx-head-actions">
             <button type="button" className={v.kpiEdit ? "mx-btn is-on" : "mx-btn"} onClick={v.toggleKpiEdit} aria-pressed={!!v.kpiEdit}>
@@ -142,7 +141,7 @@ export default function Metrics({ v }: { v: any }) {
             <div className="mx-filter-head">
               <div>
                 <b>Add a dashboard</b>
-                <p>Name it the way you'd say it: a depot, a customer group, a project. Pulse builds it from the tools it already reads.</p>
+                <p>Name it the way you'd say it: a trade, a customer group, a project. Pulse builds it from the tools it already reads.</p>
               </div>
               <button type="button" className="mx-btn" onClick={v.toggleFilterMenu}>
                 Close
@@ -161,7 +160,7 @@ export default function Metrics({ v }: { v: any }) {
               </div>
             )}
             <div className="mx-filter-new">
-              <input value={v.customFilter ?? ""} onChange={v.setCustomFilter} onKeyDown={v.onCustomFilterKey} placeholder="Scotland expansion, late supplier deliveries…" aria-label="Name the new dashboard" ref={nameBox} />
+              <input value={v.customFilter ?? ""} onChange={v.setCustomFilter} onKeyDown={v.onCustomFilterKey} placeholder="Skip hire expansion, late supplier deliveries…" aria-label="Name the new dashboard" ref={nameBox} />
               <button type="button" className="mx-btn mx-btn-accent" onClick={v.addCustomFilter}>
                 Create dashboard
               </button>

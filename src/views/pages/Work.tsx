@@ -107,7 +107,7 @@ function sortTasks(list: Task[], by: string) {
     .map((x) => x.t);
 }
 
-/** Who "MK" is: a teammate from PEOPLE, else the owner (new tasks are theirs). */
+/** Who "EM" is: a teammate from PEOPLE, else the owner (new tasks are theirs). */
 const nameFor = (ini: string, me: string) => NAMES.find((n) => initialsOf(n) === ini) || (me && ini.charAt(0) === me.charAt(0).toUpperCase() ? me : ini);
 
 /* v.workTasks is the logic's list for the current view. It carries no ids, so
@@ -511,7 +511,7 @@ function Tasks({ v }: Props) {
     if (to === t.status) return;
     if (to === DONE) {
       if (!t.done) t.toggle();
-      // Shipping the task the clock is on stops the clock too.
+      // Shipping the task being timed stops the clock too.
       if (clock.state !== "idle" && clock.task === t.title) v.timer?.complete?.();
       land(t.rkey, "done");
       return;

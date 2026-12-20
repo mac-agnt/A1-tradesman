@@ -1,0 +1,35 @@
+/* Home's A1 widgets (src/views/pages/a1/HomeWidgets.tsx). Tokens only. */
+.a1h .ui-card-head{margin-bottom:8px}
+.a1h .ui-card-head p{line-height:1.4}
+.a1h-row{display:grid;gap:2px;margin:0 -8px}
+.a1h-row.is-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.a1h-row.is-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.a1h-row .a1-num{padding:7px 8px;border-radius:10px}
+.a1h-row.is-3 .a1-num-v{font-size:26px}
+.a1h-row.is-4 .a1-num-v{font-size:15.5px;letter-spacing:-.3px}
+.a1h-row .a1-num-l{font-size:11px;line-height:1.25}
+.a1h-row .a1-num-n{font-size:10.5px}
+.a1h-row.is-ratios{margin-top:6px;padding-top:6px;border-top:1px solid var(--border)}
+.a1h-line{display:flex;flex-wrap:wrap;gap:3px 12px;margin:8px 0 0;font-size:11.5px;color:var(--dim)}
+.a1h-line .a1-link{color:var(--dim);font-size:11.5px}
+.a1h-sub{margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:11.5px;color:var(--dim)}
+.a1h-kinds{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.a1h-kind{appearance:none;height:26px;padding:0 9px;border-radius:999px;border:1px solid var(--border);background:none;color:var(--body);font:inherit;font-size:11.5px;cursor:pointer;
+  transition:background-color .18s var(--ease),border-color .18s var(--ease)}
+.a1h-kind b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.a1h-kind:hover{background:var(--surface-2);border-color:var(--border-strong)}
+.a1h-kind.is-on{background:var(--accent-soft);border-color:var(--accent-line);color:var(--ink)}
+.a1h-kind:focus-visible,.a1h-decisions button:focus-visible{outline:2px solid var(--accent-line);outline-offset:2px}
+.a1h-list{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:9px}
+.a1h-list li{display:grid;gap:2px;font-size:12px;line-height:1.4;color:var(--body)}
+.a1h-list b{font-weight:500;color:var(--ink);font-size:11.5px}
+.a1h-list small{font-size:11.5px;color:var(--faint)}
+.a1h-decisions{list-style:none;margin:0;padding:0}
+.a1h-decisions li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--border)}
+.a1h-decisions li:first-child{border-top:0;padding-top:0}
+.a1h-decisions button{appearance:none;flex:1;min-width:0;display:grid;gap:2px;padding:0;border:0;background:none;font:inherit;text-align:left;cursor:pointer}
+.a1h-decisions b{font-size:13px;font-weight:500;color:var(--ink);line-height:1.3}
+.a1h-decisions button:hover b{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.a1h-decisions small{font-size:11.5px;color:var(--faint)}
+@container app (max-width:760px){.a1h-row.is-4{grid-template-columns:repeat(2,minmax(0,1fr))}.a1h-kind{height:34px}}
+@container app (max-width:520px){.a1h>.ui-card-head{flex-wrap:wrap}.a1h>.ui-card-head>:first-child{flex:1 1 100%}}
